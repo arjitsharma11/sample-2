@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Shiv Book Depot | Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ed1c24; --dark: #232f3e; --bg: #f6f6f6; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+        body { background: var(--bg); scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav { background: var(--dark); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top:0; z-index:100; }
+        .logo { font-weight: bold; font-size: 1.5rem; color: #fff; }
+        .logo span { color: var(--primary); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-size: 14px; font-weight: bold; }
+
+        /* Search Section */
+        .search-area { background: white; padding: 25px; text-align: center; border-bottom: 2px solid #ddd; }
+        #searchInput { width: 60%; padding: 12px; border: 1px solid #ccc; border-radius: 5px 0 0 5px; outline: none; }
+        .search-btn { padding: 12px 25px; background: var(--primary); color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer; font-weight: bold; }
+
+        /* About Us Section (New) */
+        .about-section { padding: 50px 10%; background: white; text-align: center; margin: 20px 0; }
+        .about-section h2 { color: var(--dark); margin-bottom: 20px; font-size: 2rem; border-bottom: 3px solid var(--primary); display: inline-block; }
+        .about-section p { font-size: 1.1rem; color: #555; line-height: 1.8; max-width: 900px; margin: 0 auto; }
+
+        /* Product Grid */
+        .container { padding: 40px 5%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+        .card { background: white; padding: 15px; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid #eee; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        
+        /* Fixed Images: Using reliable CDN links */
+        .card img { width: 100%; height: 280px; object-fit: contain; margin-bottom: 15px; }
+        
+        .card h3 { font-size: 15px; color: #333; margin-bottom: 10px; height: 40px; }
+        .price { color: #b12704; font-weight: bold; font-size: 20px; margin-bottom: 15px; }
+        
+        .wa-btn { background: #25D366; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; display: block; text-decoration: none; }
+
+        /* Contact Section */
+        .contact-section { padding: 50px 5%; background: var(--dark); color: white; text-align: center; }
+        .contact-btn { display: inline-block; margin-top: 20px; padding: 15px 40px; background: var(--primary); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.2rem; }
+
+        /* Map */
+        .map-box { padding: 40px 5%; background: #fff; text-align: center; }
+        iframe { border-radius: 15px; border: 1px solid #ddd; width: 100%; max-width: 1000px; height: 400px; }
+
+        footer { background: #1a1a1a; color: #888; text-align: center; padding: 20px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SHREE SHIV <span>BOOKS</span></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="search-area" id="home">
+        <input type="text" id="searchInput" placeholder="Search for NCERT, RD Sharma, Class 11...">
+        <button class="search-btn" onclick="search()">Search</button>
+    </div>
+
+    <section class="about-section" id="about">
+        <h2>About Our Bookstore</h2>
+        <p>
+            Shree Shiv Book Depot, located in Sheoran Residency, Avantika, Ghaziabad, has been the trusted destination for students for years. 
+            We specialize in providing 100% original NCERT and RD Sharma mathematics books. Our mission is to provide every student with 
+            the best educational resources at the most affordable prices. From Class 6 to Class 12 and Competitive exams, we have it all.
+        </p>
+    </section>
+
+    <div class="container" id="books">
+        <h2 style="margin-bottom: 30px; text-align: center;">Featured Mathematics Collection</h2>
+        <div class="grid" id="bookGrid">
+            
+            <div class="card" data-name="RD Sharma Class 11">
+                <img src="https://m.media-amazon.com/images/I/91M8lXvHqHL.jpg" alt="RD 11">
+                <h3>RD Sharma - Class 11 Maths</h3>
+                <p class="price">₹650</p>
+                <button class="wa-btn" onclick="order('RD Sharma 11')">Buy via WhatsApp</button>
+            </div>
+
+            <div class="card" data-name="RD Sharma Class 10">
+                <img src="https://m.media-amazon.com/images/I/81Mue7mR1pL.jpg" alt="RD 10">
+                <h3>RD Sharma - Class 10 Maths</h3>
+                <p class="price">₹595</p>
+                <button class="wa-btn" onclick="order('RD Sharma 10')">Buy via WhatsApp</button>
+            </div>
+
+            <div class="card" data-name="NCERT Class 8">
+                <img src="
